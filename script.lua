@@ -2362,3 +2362,61 @@ Tab:AddSlider({
 
 
 
+
+
+
+
+
+
+
+
+
+
+local VirtualInputManager = game:GetService("VirtualInputManager")
+local RescueBusy = false
+
+Tab:AddButton({
+    Name = "Instant Rescue ⚡",
+    Debounce = 1,
+    Callback = function()
+        if RescueBusy then
+            return
+        end
+
+        RescueBusy = true
+
+        local success, err = pcall(function()
+            VirtualInputManager:SendKeyEvent(
+                true,
+                Enum.KeyCode.E,
+                false,
+                game
+            )
+
+            task.wait(10)
+
+            VirtualInputManager:SendKeyEvent(
+                false,
+                Enum.KeyCode.E,
+                false,
+                game
+            )
+        end)
+
+        if not success then
+            pcall(function()
+                VirtualInputManager:SendKeyEvent(
+                    false,
+                    Enum.KeyCode.E,
+                    false,
+                    game
+                )
+            end)
+
+            warn("Erro no resgate: " .. tostring(err))
+        end
+
+        RescueBusy = false
+    end
+})
+

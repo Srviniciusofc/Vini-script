@@ -2384,3 +2384,37 @@ Tab:AddButton({
         warn("Procure um jogador preso para interagir.")
     end
 })
+
+
+
+
+
+
+
+Tab:AddButton({
+    Name = "🚀 Teleportar para Cash",
+    Debounce = 0.5,
+    Callback = function()
+        local player = game:GetService("Players").LocalPlayer
+        local terrain = workspace.Terrain
+        local character = player.Character or player.CharacterAdded:Wait()
+        local root = character:WaitForChild("HumanoidRootPart")
+
+        for _, obj in ipairs(terrain:GetDescendants()) do
+            if obj.Name == "Cash" then
+                local pos
+
+                if obj:IsA("BasePart") then
+                    pos = obj.Position
+                elseif obj:IsA("Model") then
+                    pos = obj:GetPivot().Position
+                end
+
+                if pos then
+                    root.CFrame = CFrame.new(pos + Vector3.new(0, 3, 0))
+                    task.wait(0.3)
+                end
+            end
+        end
+    end
+})
